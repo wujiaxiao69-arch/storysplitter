@@ -82,7 +82,7 @@
     <label>Reference image tag</label><input id="ref" placeholder="e.g. @img1 — front face + full body">
     <label>Fixed visual anchors (one per line)</label>
     <textarea id="anchors" style="min-height:150px" placeholder="Short dark hair, parted left&#10;Leather jacket, scar above right eyebrow&#10;Silver necklace, never removed"></textarea>
-    <div class="controls"><button id="addBtn">Add to episode sheet</button><button id="clearBtn" class="ghost">Clear</button></div>
+    <div class="controls"><button id="addBtn">Add to episode sheet</button><button id="demoBtn" class="ghost">Load example</button><button id="clearBtn" class="ghost">Clear</button></div>
   </div>
   <div class="card">
     <h2><span class="n">2</span>Episode consistency sheet</h2>
@@ -94,7 +94,7 @@
     </div>
   </div>
 </div>
-  <style>.relbox{margin-top:22px}.relbox h2{font-size:14px;color:var(--accent);margin-bottom:10px}.relgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:600px){.relgrid{grid-template-columns:1fr}}</style><div class="relbox"><h2>Related tools</h2><div class="relgrid"><a class="tool" href="/tools/series-bible.html"><h3>Series Bible Builder</h3><span class="go">Open →</span></a><a class="tool" href="/tools/continuity-tracker.html"><h3>Shot Continuity Tracker</h3><span class="go">Open →</span></a><a class="tool" href="/tools/style-card.html"><h3>Visual Style Card</h3><span class="go">Open →</span></a></div></div>
+  <style>.relbox{margin-top:22px}.relbox h2{font-size:14px;color:var(--accent);margin-bottom:10px}.relgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:600px){.relgrid{grid-template-columns:1fr}}</style><div class="relbox"><h2>Related tools</h2><div class="relgrid"><a class="tool" href="/tools/series-bible.html"><h3>Series Bible</h3><span class="go">Open →</span></a><a class="tool" href="/tools/continuity-tracker.html"><h3>Continuity Tracker</h3><span class="go">Open →</span></a><a class="tool" href="/tools/style-card.html"><h3>Style Card</h3><span class="go">Open →</span></a></div></div>
   <div class="pro">
     <div><h3>Ready for the full workflow?</h3><p>These tools handle one step. The Studio Kit covers the whole pipeline: character consistency, shot continuity, and multi-episode planning.</p></div>
     <button id="proBtn">See the Studio Kit</button>
@@ -154,6 +154,11 @@
     render(); $('cname').value=''; $('ref').value=''; $('anchors').value=''; $('cname').focus();
   });
   $('clearBtn').addEventListener('click',function(){ items=[]; render(); });
+  $('demoBtn').addEventListener('click',function(){
+    items=[{name:'Maya Chen',ref:'@img1 front face + full body',anchors:'Short dark hair, parted left\nLeather jacket\nScar above right eyebrow'},{name:'Daniel',ref:'@img2 front face + full body',anchors:'Beard, trimmed short\nGrey coat\nSilver watch, never removed'}];
+    render();
+  });
+  $('demoBtn').click();
   $('copyBtn').addEventListener('click',function(){ window.__sfCopy($('list').textContent,this,'Copy sheet'); });
   $('dlBtn').addEventListener('click',function(){ window.__sfDownload($('list').textContent,'character-consistency.txt'); });
 
