@@ -83,7 +83,7 @@
     <label>Door / window state</label><select id="door"><option>closed</option><option>open</option><option>ajar</option><option>n/a</option></select>
     <label>Prop in hand</label><input id="prop" placeholder="the folded note">
     <label>Lighting</label><select id="light"><option>day</option><option>night</option><option>backlit</option><option>flicker</option></select>
-    <div class="controls"><button id="addBtn">Log shot</button><button id="clearBtn" class="ghost">Clear all</button></div>
+    <div class="controls"><button id="addBtn">Log shot</button><button id="demoBtn" class="ghost">Load example</button><button id="clearBtn" class="ghost">Clear all</button></div>
   </div>
   <div class="card">
     <h2><span class="n">2</span>Continuity log</h2>
@@ -91,7 +91,7 @@
     <div class="actions"><button id="copyBtn" class="ghost">Copy log</button></div>
   </div>
 </div>
-  <style>.relbox{margin-top:22px}.relbox h2{font-size:14px;color:var(--accent);margin-bottom:10px}.relgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:600px){.relgrid{grid-template-columns:1fr}}</style><div class="relbox"><h2>Related tools</h2><div class="relgrid"><a class="tool" href="/tools/character-check.html"><h3>Character Consistency Checker</h3><span class="go">Open →</span></a><a class="tool" href="/tools/shot-list.html"><h3>Shot List Exporter</h3><span class="go">Open →</span></a><a class="tool" href="/tools/camera-moves.html"><h3>Camera Move Library</h3><span class="go">Open →</span></a></div></div>
+  <style>.relbox{margin-top:22px}.relbox h2{font-size:14px;color:var(--accent);margin-bottom:10px}.relgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:600px){.relgrid{grid-template-columns:1fr}}</style><div class="relbox"><h2>Related tools</h2><div class="relgrid"><a class="tool" href="/tools/character-check.html"><h3>Character Check</h3><span class="go">Open →</span></a><a class="tool" href="/tools/shot-list.html"><h3>Shot List</h3><span class="go">Open →</span></a><a class="tool" href="/tools/camera-moves.html"><h3>Camera Moves</h3><span class="go">Open →</span></a></div></div>
   <div class="pro">
     <div><h3>Ready for the full workflow?</h3><p>These tools handle one step. The Studio Kit covers the whole pipeline: character consistency, shot continuity, and multi-episode planning.</p></div>
     <button id="proBtn">See the Studio Kit</button>
@@ -147,6 +147,11 @@
     render(); $('shot').value=''; $('prop').value='';
   });
   $('clearBtn').addEventListener('click',function(){logs=[];render();});
+  $('demoBtn').addEventListener('click',function(){
+    logs=[{shot:'S01',eye:'left',door:'closed',prop:'none',light:'day'},{shot:'S02',eye:'right',door:'closed',prop:'the note',light:'day'},{shot:'S03',eye:'right',door:'open',prop:'the note',light:'night'}];
+    render();
+  });
+  $('demoBtn').click();
   $('copyBtn').addEventListener('click',function(){window.__sfCopy($('log').textContent,this,'Copy log');});
 
 })();
