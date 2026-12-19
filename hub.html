@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHOTFLOW Free Tools — Storyboard &amp; Script Utilities</title>
+<meta name="description" content="Nine free browser tools for short-form video and AI drama creators. No sign-up, no upload, no tracking.">
+<style>
+  :root{--bg:#0f1115;--panel:#171a21;--line:#2b303c;--ink:#eef1f6;--sub:#9aa4b5;--accent:#f0b429;--radius:12px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;padding:0 0 60px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{padding:26px 0 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .logo{font-size:22px;font-weight:700;letter-spacing:-.5px}
+  .logo span{color:var(--accent)}
+  .badge{font-size:11px;color:#3fb950;border:1px solid #3fb950;border-radius:20px;padding:3px 10px}
+  h1{font-size:32px;line-height:1.25;letter-spacing:-.8px;margin:36px 0 10px}
+  .lead{color:var(--sub);font-size:15px;max-width:700px;margin-bottom:30px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:880px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}}
+  .tool{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;color:inherit;display:block;transition:border-color .15s}
+  .tool:hover{border-color:var(--accent)}
+  .tool .tag{font-size:10px;color:var(--accent);letter-spacing:.5px;text-transform:uppercase}
+  .tool h2{font-size:15px;margin:8px 0 6px}
+  .tool p{font-size:12px;color:var(--sub);line-height:1.55}
+  .tool .go{font-size:12px;color:var(--accent);margin-top:12px;display:inline-block}
+  .note{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-top:28px}
+  .note p{color:var(--sub);font-size:13px}
+  footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+  footer a{color:var(--accent);text-decoration:none;margin:0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">SHOT<span>FLOW</span></div>
+    <div class="badge">9 free tools · ran in your browser</div>
+  </header>
+
+  <h1>Free tools for short-form video creators</h1>
+  <p class="lead">A small set of utilities for writing, planning, and budgeting short-form drama. Paste your script, get a result, and take it with you. Nothing is uploaded and nothing is tracked.</p>
+
+  <div class="grid">
+    <a class="tool" href="/"><span class="tag">Script</span><h2>StorySplitter</h2><p>Paste a script, get a timed shot list. Dialogue and action detection, Chinese and English.</p><span class="go">Open tool →</span></a>
+    <a class="tool" href="/tools/dialogue-timing.html"><span class="tag">Script</span><h2>Dialogue Timing Calculator</h2><p>Read time per line and for the whole scene, with three pace settings.</p><span class="go">Open tool →</span></a>
+    <a class="tool" href="/tools/character-check.html"><span class="tag">Continuity</span><h2>Character Consistency Checker</h2><p>Keep face, outfit, and props stable across episodes with a reusable sheet.</p><span class="go">Open tool →</span></a>
+    <a class="tool" href="/tools/shot-list.html"><span class="tag">Production</span><h2>Shot List Exporter</h2><p>Turn notes into a shot board with camera moves. Export to CSV or Markdown.</p><span class="go">Open tool →</span></a>
+    <a class="tool" href="/tools/prompt-builder.html"><span class="tag">Generation</span><h2>Video Prompt Builder</h2><p>Assemble a clean prompt from references, action, sound, and camera direction.</p><span class="go">Open tool →</span></a>
+    <a class="tool" href="/tools/episode-planner.html"><span class="tag">Planning</span><h2>Episode Structure Planner</h2><p>Hook, setup, turn, payoff, end frame. Plan an episode in five beats.</p><span class="go">Open tool →</span></a>
+    <a class="tool" href="/tools/budget-estimator.html"><span class="tag">Budget</span><h2>Short Drama Budget Estimator</h2><p>Generation, references, voice, and cleanup. Know the cost before you start.</p><span class="go">Open tool →</span></a>
+    <a class="tool" href="/tools/hook-builder.html"><span class="tag">Growth</span><h2>Opening Hook Builder</h2><p>Three-second hooks from a promise, a claim, or a question. Under 12 words.</p><span class="go">Open tool →</span></a>
+    <a class="tool" href="/tools/asset-checklist.html"><span class="tag">Production</span><h2>Episode Asset Checklist</h2><p>Exactly which references, clips, and voice lines an episode needs.</p><span class="go">Open tool →</span></a>
+  </div>
+
+  <div class="note">
+    <p><strong>Why these are free.</strong> Each tool solves one small problem. When the pieces start to add up, the <strong>SHOTFLOW Studio Kit</strong> puts them into one workflow: character consistency, shot continuity, and multi-episode planning, with templates you can reuse on every series.</p>
+  </div>
+
+  <footer>
+    <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a> · <a href="https://github.com/wujiaxiao69-arch/storysplitter">Source</a>
+  </footer>
+</div>
+</body>
+</html>
