@@ -198,12 +198,23 @@ MAYA: You could say that.</textarea>
     $('result').innerHTML='<div class="empty">Your shot list will appear here.</div>';
     $('summary').style.display='none'; $('exportRow').style.display='none';
   });
+  function legacyCopy(t){
+    var ta=document.createElement('textarea');
+    ta.value=t; ta.style.position='fixed'; ta.style.left='-9999px'; ta.style.top='0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  }
   $('copyBtn').addEventListener('click', function(){
     var t = asText();
-    if(navigator.clipboard){ navigator.clipboard.writeText(t); }
-    else { var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
-    $('copyBtn').textContent='Copied!';
-    setTimeout(function(){ $('copyBtn').textContent='Copy as text'; }, 1500);
+    var done = function(){
+      $('copyBtn').textContent='Copied!';
+      setTimeout(function(){ $('copyBtn').textContent='Copy as text'; }, 1500);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(t).then(done).catch(function(){ legacyCopy(t); done(); }); }
+      catch(e){ legacyCopy(t); done(); }
+    } else { legacyCopy(t); done(); }
   });
   $('csvBtn').addEventListener('click', function(){
     var headers = ['#','Type','Line','Duration (s)','Cumulative (s)'];
@@ -219,8 +230,12 @@ MAYA: You could say that.</textarea>
   });
   $('shareBtn').addEventListener('click', function(){
     var url = window.location.href;
+    var done = function(){ $('shareBtn').textContent='Link copied!'; setTimeout(function(){ $('shareBtn').textContent='Share this tool'; },1500); };
     if(navigator.share){ navigator.share({title:'StorySplitter', text:'Free storyboard + timing tool', url:url}).catch(function(){}); }
-    else if(navigator.clipboard){ navigator.clipboard.writeText(url); $('shareBtn').textContent='Link copied!'; setTimeout(function(){ $('shareBtn').textContent='Share this tool'; },1500); }
+    else if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(url).then(done).catch(function(){ legacyCopy(url); done(); }); }
+      catch(e){ legacyCopy(url); done(); }
+    } else { legacyCopy(url); done(); }
   });
   $('proBtn').addEventListener('click', function(){
     document.getElementById('proBtn').textContent='Coming soon';
