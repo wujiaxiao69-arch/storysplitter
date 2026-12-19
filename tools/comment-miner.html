@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comment Miner — Find What Your Audience Actually Wants</title>
+<meta name="description" content="Paste your comments. Get ranked demand signals, real audience quotes, and content ideas backed by what people actually said. Runs locally, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Comment Miner — Find What Your Audience Actually Wants">
+<meta property="og:description" content="Paste your comments. Get ranked demand signals and content ideas backed by real quotes. Nothing uploaded.">
+<meta property="og:url" content="https://jingjinshop.com/tools/comment-miner.html">
+<meta property="og:site_name" content="SHOTFLOW">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Comment Miner">
+<meta name="twitter:description" content="Turn your comment section into ranked content ideas. Runs locally.">
+<style>
+  :root{--bg:#0f1115;--panel:#171a21;--panel2:#1e222b;--line:#2b303c;--ink:#eef1f6;--sub:#9aa4b5;--accent:#f0b429;--accent2:#5b8cff;--ok:#3fb950;--pink:#e06c9f;--radius:12px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;padding:0 0 60px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  header{padding:22px 0 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .logo{font-size:19px;font-weight:700;letter-spacing:-.5px}.logo span{color:var(--accent)}
+  .nav{font-size:12px;color:var(--sub)}.nav a{color:var(--sub);text-decoration:none;margin-left:12px}.nav a:hover{color:var(--accent)}
+  .badge{font-size:11px;color:var(--ok);border:1px solid var(--ok);border-radius:20px;padding:3px 10px}
+  h1{font-size:30px;line-height:1.25;letter-spacing:-.8px;margin:30px 0 8px}
+  .lead{color:var(--sub);font-size:15px;max-width:720px;margin-bottom:24px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+  .card h2{font-size:14px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .card h2 .n{background:var(--accent);color:#111;font-size:11px;font-weight:800;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+  textarea{width:100%;min-height:220px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-family:inherit;font-size:13px;line-height:1.7;padding:14px;resize:vertical}
+  textarea:focus{outline:none;border-color:var(--accent2)}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  button{background:var(--accent);color:#111;border:none;border-radius:8px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer}
+  button.ghost{background:transparent;color:var(--sub);border:1px solid var(--line)}
+  button:hover{opacity:.9}
+  .hint{font-size:11px;color:var(--sub);margin-top:10px}
+  .summary{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:16px;font-size:12px;color:var(--sub)}
+  .summary b{color:var(--ink);font-size:16px;display:block}
+  .signal{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:14px;margin-bottom:10px}
+  .signal .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+  .signal .topic{font-size:14px;font-weight:600;color:var(--ink)}
+  .signal .score{font-size:11px;color:var(--accent)}
+  .signal .tags{margin-top:8px}
+  .tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:12px;margin:2px 4px 2px 0;background:#252a35;border:1px solid var(--line);color:var(--sub)}
+  .tag.q{color:var(--accent2);border-color:var(--accent2)}
+  .tag.r{color:var(--ok);border-color:var(--ok)}
+  .tag.p{color:var(--pink);border-color:var(--pink)}
+  .quotes{margin-top:10px;font-size:12px;color:var(--sub)}
+  .quotes div{padding:4px 0 4px 12px;border-left:2px solid var(--line);margin-top:6px}
+  .idea{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:8px}
+  .idea .h{font-size:13px;color:var(--ink);font-weight:600}
+  .idea .why{font-size:11px;color:var(--sub);margin-top:4px}
+  .empty{color:var(--sub);font-size:13px;text-align:center;padding:50px 10px}
+  .pro{background:linear-gradient(135deg,#1c2740,#243354);border:1px solid #3a4d7a;border-radius:var(--radius);padding:16px 18px;margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .pro h3{font-size:14px;margin-bottom:4px}.pro p{font-size:12px;color:var(--sub)}
+  footer{text-align:center;color:var(--sub);font-size:12px;margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+  footer a{color:var(--accent);text-decoration:none}
+  .share{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;font-size:12px;color:var(--sub)}
+  @media(max-width:700px){.controls{gap:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><div class="logo">SHOT<span>FLOW</span> <span style="color:var(--ink)">Labs</span></div>
+      <div class="nav"><a href="/hub.html">All tools</a><a href="/">StorySplitter</a></div></div>
+    <div class="badge">100% on your device</div>
+  </header>
+
+  <h1>Comment Miner</h1>
+  <p class="lead">Your audience already told you what to make next. Paste your comments and this tool finds the questions, requests, and pain points people repeat — then turns them into content ideas backed by real quotes, not guesses.</p>
+
+  <div class="card">
+    <h2><span class="n">1</span>Paste comments</h2>
+    <textarea id="comments" placeholder="One comment per line. Paste from YouTube, TikTok, Instagram, Reddit — anywhere.&#10;&#10;Can you make a video about beginner tips?&#10;I'm struggling with the export settings&#10;This helped so much, thank you!&#10;How do I do this on mobile?"></textarea>
+    <div class="controls">
+      <button id="runBtn">Mine signals</button>
+      <button id="demoBtn" class="ghost">Load example</button>
+      <button id="clearBtn" class="ghost">Clear</button>
+    </div>
+    <div class="hint">Everything is analyzed in your browser. Comments are never uploaded or stored.</div>
+  </div>
+
+  <div class="card" id="resultCard" style="display:none">
+    <h2><span class="n">2</span>What your audience is saying</h2>
+    <div class="summary">
+      <div>Comments<b id="sTotal">0</b></div>
+      <div>Questions<b id="sQ">0</b></div>
+      <div>Requests<b id="sR">0</b></div>
+      <div>Pain points<b id="sP">0</b></div>
+      <div>Topics found<b id="sT">0</b></div>
+    </div>
+    <h3 style="font-size:13px;margin:6px 0 10px">Ranked demand signals</h3>
+    <div id="signals"></div>
+    <h3 style="font-size:13px;margin:22px 0 10px">Content ideas from real demand</h3>
+    <div id="ideas"></div>
+    <div class="controls" style="margin-top:16px">
+      <button id="copyIdeas" class="ghost">Copy ideas</button>
+      <button id="downloadBtn" class="ghost">Download report</button>
+    </div>
+  </div>
+
+  <div class="pro">
+    <div><h3>From signal to series</h3><p>Comment Miner tells you what to make. SHOTFLOW Studio Kit tells you how to structure it, keep characters consistent, and ship on schedule.</p></div>
+    <button id="proBtn">See the Studio Kit</button>
+  </div>
+
+  <footer>
+    <div>Built with <a href="/hub.html">SHOTFLOW</a> · <span class="share" id="shareBtn">Share this tool</span></div>
+    <div style="margin-top:8px;font-size:11px">Your comments stay on this device. No upload, no account, no tracking.</div>
+    <div style="margin-top:8px;font-size:11px"><a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a></div>
+  </footer>
+</div>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Comment Miner","description":"Paste your comments and get ranked demand signals and content ideas backed by real quotes. Runs locally.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","url":"https://jingjinshop.com/tools/comment-miner.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true}</script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+
+  var STOP=('a an the and or but if then than that this these those is are was were be been being i you he she it we they me him her us them my your his its our their to of in on at for with from by as about into over after before up down out off not no do does did doing have has had can could would should will just so very really too more most some any all one get got make made like love want need use using used here there what when where why how who which surely please thanks thank').split(' ');
+  var STOPSET={}; STOP.forEach(function(w){STOPSET[w]=1;});
+
+  var QWORDS=/\b(how|what|why|when|where|who|which|can you|could you|does|do you|is there|any way|tutorial|guide|explain)\b/i;
+  var QMARK=/\?/;
+  var REQUEST=/\b(please|want|wish|would love|should|need|can you make|could you make|hope you|request|suggest|add|more|next|make a|make more|do a|do more)\b/i;
+  var PAIN=/\b(struggl|hard|difficult|confus|problem|issue|stuck|hate|fail|broken|doesn't work|not working|can't|cannot|frustrat|annoy|wish it|wish there|too long|too slow|expensive)\b/i;
+  var PRAISE=/\b(love|amazing|great|awesome|perfect|thank|thanks|helped|helpful|best|incredible|fantastic)\b/i;
+
+  function words(s){
+    return (s.toLowerCase().match(/[a-z][a-z'-]{2,}/g)||[]).filter(function(w){return !STOPSET[w]&&w.length>2;});
+  }
+  function classify(s){
+    var types=[];
+    if(QMARK.test(s)||QWORDS.test(s))types.push('q');
+    if(REQUEST.test(s))types.push('r');
+    if(PAIN.test(s))types.push('p');
+    if(PRAISE.test(s)&&types.length===0)types.push('good');
+    return types.length?types:['other'];
+  }
+  function stem(w){
+    if(w.length>5&&/ies$/.test(w))return w.slice(0,-3)+'y';
+    if(w.length>5&&/ing$/.test(w))return w.slice(0,-3);
+    if(w.length>4&&/ers$/.test(w))return w.slice(0,-1);
+    if(w.length>4&&/s$/.test(w)&&!/ss$/.test(w))return w.slice(0,-1);
+    return w;
+  }
+  function tokenize(s){ return words(s).map(stem); }
+
+  function analyze(){
+    var raw=$('comments').value.split('\n').map(function(x){return x.trim();}).filter(function(x){return x.length>2;});
+    if(!raw.length){$('resultCard').style.display='none';return;}
+
+    var q=0,r=0,p=0;
+    var docs=raw.map(function(s,i){
+      var types=classify(s);
+      if(types.indexOf('q')>=0)q++;
+      if(types.indexOf('r')>=0)r++;
+      if(types.indexOf('p')>=0)p++;
+      return {i:i,text:s,types:types,words:tokenize(s)};
+    });
+
+    // unigram + bigram frequency
+    var uni={},bi={};
+    docs.forEach(function(d){
+      d.words.forEach(function(w){uni[w]=(uni[w]||0)+1;});
+      for(var j=0;j<d.words.length-1;j++){var bg=d.words[j]+' '+d.words[j+1];bi[bg]=(bi[bg]||0)+1;}
+    });
+
+    // Build signals from frequent meaningful terms, boost by demand intent
+    var candidates={};
+    Object.keys(uni).forEach(function(w){
+      if(uni[w]<2)return;
+      var score=uni[w];
+      var related=docs.filter(function(d){return d.words.indexOf(w)>=0;});
+      var demand=related.filter(function(d){return d.types.indexOf('q')>=0||d.types.indexOf('r')>=0||d.types.indexOf('p')>=0;});
+      score+=demand.length*2;
+      candidates[w]={term:w,count:uni[w],demand:demand.length,score:score,quotes:demand.slice(0,3).map(function(d){return d.text;}),docs:related.length};
+    });
+    Object.keys(bi).forEach(function(bg){
+      if(bi[bg]<2)return;
+      var related=docs.filter(function(d){return d.text.toLowerCase().indexOf(bg)>=0;});
+      var demand=related.filter(function(d){return d.types.indexOf('q')>=0||d.types.indexOf('r')>=0||d.types.indexOf('p')>=0;});
+      candidates[bg]={term:bg,count:bi[bg],demand:demand.length,score:bi[bg]+demand.length*3,quotes:demand.slice(0,3).map(function(d){return d.text;}),docs:related.length};
+    });
+
+    var signals=Object.keys(candidates).map(function(k){return candidates[k];});
+    // remove bigrams whose words are already a top unigram (dedupe)
+    signals.sort(function(a,b){
+      if(a.score!==b.score)return b.score-a.score;
+      return a.term.length-b.term.length;
+    });
+    var picked=[],seen={};
+    signals.forEach(function(s){
+      if(picked.length>=8)return;
+      var parts=s.term.split(' ').map(stem);
+      // skip if any word is already a picked single-word signal
+      var overlap=parts.some(function(w){return seen[w]&&seen[w]<10;});
+      if(overlap)return;
+      picked.push(s);
+      if(parts.length===1)seen[parts[0]]=1;
+    });
+
+    $('sTotal').textContent=raw.length; $('sQ').textContent=q; $('sR').textContent=r; $('sP').textContent=p; $('sT').textContent=picked.length;
+
+    var sBox=$('signals');
+    while(sBox.firstChild)sBox.removeChild(sBox.firstChild);
+    if(!picked.length){
+      var e=document.createElement('div');e.className='empty';e.textContent='No repeated demand found. Try pasting more comments, or load the example.';sBox.appendChild(e);
+    } else {
+      picked.forEach(function(s,idx){
+        var card=document.createElement('div');card.className='signal';
+        var top=document.createElement('div');top.className='top';
+        var topic=document.createElement('span');topic.className='topic';topic.textContent=(idx+1)+'. '+s.term;
+        var sc=document.createElement('span');sc.className='score';sc.textContent='signal '+s.score+' · '+s.count+' mentions';
+        top.appendChild(topic);top.appendChild(sc);card.appendChild(top);
+        var tags=document.createElement('div');tags.className='tags';
+        if(s.demand>0){var dt=document.createElement('span');dt.className='tag p';dt.textContent=s.demand+' demand comment'+(s.demand>1?'s':'');tags.appendChild(dt);}
+        var ct=document.createElement('span');ct.className='tag';ct.textContent='in '+s.docs+' comment'+(s.docs>1?'s':'');tags.appendChild(ct);
+        card.appendChild(tags);
+        if(s.quotes.length){
+          var qs=document.createElement('div');qs.className='quotes';
+          s.quotes.forEach(function(qq){var d=document.createElement('div');d.textContent='“'+qq+'”';qs.appendChild(d);});
+          card.appendChild(qs);
+        }
+        sBox.appendChild(card);
+      });
+    }
+
+    // content ideas from top signals
+    var ibox=$('ideas');
+    while(ibox.firstChild)ibox.removeChild(ibox.firstChild);
+    function plural(t){
+      if(t.indexOf(' ')>0)return t;
+      if(/[^aeiou]y$/.test(t))return t.slice(0,-1)+'ies';
+      if(/s$/.test(t))return t;
+      if(/(x|ch|sh)$/.test(t))return t+'es';
+      return t+'s';
+    }
+    function titleCase(t){return t.split(' ').map(function(w){return w.charAt(0).toUpperCase()+w.slice(1);}).join(' ');}
+    var ideaTemplates=[
+      function(t){return 'The Complete Guide to '+titleCase(t)},
+      function(t){return 'You Asked About '+titleCase(t)+' — Here Is the Answer'},
+      function(t){return '3 '+titleCase(t)+' Mistakes I See Every Time'},
+      function(t){return titleCase(t)+': From Confused to Confident'},
+      function(t){return 'Your Top Questions About '+titleCase(t)+', Answered'}
+    ];
+    picked.slice(0,5).forEach(function(s,idx){
+      var displayTerm=s.term.indexOf(' ')<0?plural(s.term):s.term;
+      var title=ideaTemplates[idx%ideaTemplates.length](displayTerm);
+      var d=document.createElement('div');d.className='idea';
+      var h=document.createElement('div');h.className='h';h.textContent=title;
+      var why=document.createElement('div');why.className='why';why.textContent='Based on '+s.count+' mentions and '+s.demand+' direct question/request'+(s.demand===1?'':'s')+' in your comments.';
+      d.appendChild(h);d.appendChild(why);ibox.appendChild(d);
+    });
+    if(!picked.length){var e2=document.createElement('div');e2.className='empty';e2.textContent='Ideas will appear once a topic repeats in your comments.';ibox.appendChild(e2);}
+
+    $('resultCard').style.display='block';
+  }
+
+  function copyText(t,btn,orig){
+    function done(){btn.textContent='Copied!';setTimeout(function(){btn.textContent=orig;},1500);}
+    function legacy(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}
+    if(navigator.clipboard&&navigator.clipboard.writeText){try{navigator.clipboard.writeText(t).then(done).catch(legacy);}catch(e){legacy();}}else{legacy();}
+  }
+
+  $('runBtn').addEventListener('click',analyze);
+  $('demoBtn').addEventListener('click',function(){
+    $('comments').value=[
+      'Can you make a video about beginner tips?',
+      'How do I do this on mobile?',
+      'I am struggling with the export settings, any advice?',
+      'Please make more tutorials for beginners',
+      'This helped so much, thank you!',
+      ' beginner tips for setting up the software please',
+      'Why does the export take so long?',
+      'I wish there was a beginner guide',
+      'How do you handle beginner questions in comments?',
+      'The export quality issue is frustrating',
+      'Love the content, more beginner videos please',
+      'Can you explain the export settings in detail?',
+      'What settings do you recommend for beginners?',
+      'Struggling with export on mobile too',
+      'Please do a beginner series',
+      'This is great but I need help with export',
+      'How to start as a beginner?',
+      'More export options would be amazing'
+    ].join('\n');
+    analyze();
+  });
+  $('clearBtn').addEventListener('click',function(){
+    $('comments').value='';$('resultCard').style.display='none';
+  });
+  $('copyIdeas').addEventListener('click',function(){
+    var nodes=$('ideas').querySelectorAll('.idea .h');
+    var lines=[];nodes.forEach(function(n){lines.push(n.textContent);});
+    copyText(lines.join('\n'),this,'Copy ideas');
+  });
+  $('downloadBtn').addEventListener('click',function(){
+    var lines=['COMMENT MINER REPORT','','Comments analyzed: '+$('sTotal').textContent,'Questions: '+$('sQ').textContent+' | Requests: '+$('sR').textContent+' | Pain points: '+$('sP').textContent,'','=== DEMAND SIGNALS ===',''];
+    $('signals').querySelectorAll('.signal').forEach(function(c){
+      lines.push(c.querySelector('.topic').textContent+' — '+c.querySelector('.score').textContent);
+      c.querySelectorAll('.quotes div').forEach(function(q){lines.push('   '+q.textContent);});
+      lines.push('');
+    });
+    lines.push('=== CONTENT IDEAS ===','');
+    $('ideas').querySelectorAll('.idea').forEach(function(c){
+      lines.push(c.querySelector('.h').textContent);lines.push('   '+c.querySelector('.why').textContent);lines.push('');
+    });
+    var blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='comment-miner-report.txt';document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+  });
+  $('proBtn').addEventListener('click',function(){window.open('/studio.html','_blank','noopener,noreferrer');});
+  $('shareBtn').addEventListener('click',function(){
+    var url=window.location.href;
+    if(url.indexOf('file:')===0)url='https://jingjinshop.com/tools/comment-miner.html';
+    function done(){this.textContent='Link copied!';var s=this;setTimeout(function(){s.textContent='Share this tool';},1500);}
+    if(navigator.share){navigator.share({title:document.title,text:'Comment Miner',url:url}).catch(function(){});}
+    else if(navigator.clipboard&&navigator.clipboard.writeText){try{navigator.clipboard.writeText(url).then(done).catch(function(){copyText(url,document.getElementById('shareBtn'),'Share this tool');});}catch(e){copyText(url,document.getElementById('shareBtn'),'Share this tool');}}
+    else{copyText(url,document.getElementById('shareBtn'),'Share this tool');}
+  });
+})();
+</script>
+</body>
+</html>
