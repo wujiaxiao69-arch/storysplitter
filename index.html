@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StorySplitter — Free Storyboard & Timing Tool</title>
+<meta name="description" content="Paste your script. Get a shot-by-shot storyboard with estimated timing. Free, private, no sign-up.">
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --line:#2b303c;
+    --ink:#eef1f6; --sub:#9aa4b5; --accent:#f0b429; --accent2:#5b8cff;
+    --ok:#3fb950; --radius:12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;padding:0 0 60px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{padding:26px 0 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .logo{font-size:20px;font-weight:700;letter-spacing:-.5px}
+  .logo span{color:var(--accent)}
+  .tagline{color:var(--sub);font-size:13px;margin-top:2px}
+  .badge{font-size:11px;color:var(--ok);border:1px solid var(--ok);border-radius:20px;padding:3px 10px;white-space:nowrap}
+  h1{font-size:30px;line-height:1.25;letter-spacing:-.8px;margin:34px 0 10px}
+  .lead{color:var(--sub);font-size:15px;max-width:680px;margin-bottom:26px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .card h2{font-size:14px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .card h2 .n{background:var(--accent);color:#111;font-size:11px;font-weight:800;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+  textarea{width:100%;min-height:300px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-family:inherit;font-size:13px;line-height:1.7;padding:14px;resize:vertical}
+  textarea:focus{outline:none;border-color:var(--accent2)}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  button{background:var(--accent);color:#111;border:none;border-radius:8px;padding:10px 18px;font-size:13px;font-weight:700;cursor:pointer}
+  button.ghost{background:transparent;color:var(--sub);border:1px solid var(--line)}
+  button:hover{opacity:.9}
+  select{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:9px 12px;font-size:13px}
+  .hint{font-size:11px;color:var(--sub);margin-top:10px}
+  .summary{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px;font-size:12px;color:var(--sub)}
+  .summary b{color:var(--ink);font-size:15px;display:block}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--sub);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+  td.idx{color:var(--accent);font-weight:700;width:32px}
+  td.time{white-space:nowrap;color:var(--accent2);font-variant-numeric:tabular-nums}
+  .empty{color:var(--sub);font-size:13px;text-align:center;padding:60px 10px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .pro{background:linear-gradient(135deg,#1c2740,#243354);border:1px solid #3a4d7a;border-radius:var(--radius);padding:16px 18px;margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .pro h3{font-size:14px;margin-bottom:4px}
+  .pro p{font-size:12px;color:var(--sub)}
+  .pro button{white-space:nowrap}
+  footer{text-align:center;color:var(--sub);font-size:12px;margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+  footer a{color:var(--accent);text-decoration:none}
+  .share{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;font-size:12px;color:var(--sub)}
+  .share:hover{border-color:var(--accent);color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="logo">Story<span>Splitter</span></div>
+      <div class="tagline">Paste a script. Get a shot list with timing.</div>
+    </div>
+    <div class="badge">Free · No sign-up · Runs in your browser</div>
+  </header>
+
+  <h1>Turn your script into a timed shot list.</h1>
+  <p class="lead">Nothing is uploaded. Everything runs locally in your browser. Paste one line per line of dialogue or action, then get a clean storyboard with estimated duration for each shot.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2><span class="n">1</span> Your script</h2>
+      <textarea id="script" placeholder="One line per shot. Example:&#10;&#10;INT. COFFEE SHOP - DAY&#10;Maya walks in, soaked from the rain.&#10;MAYA: I need the usual.&#10;BARISTA: Rough night?&#10;She hands him a wet twenty.&#10;MAYA: You could say that.">INT. COFFEE SHOP - DAY
+Maya walks in, soaked from the rain.
+MAYA: I need the usual.
+BARISTA: Rough night?
+She hands him a wet twenty.
+MAYA: You could say that.</textarea>
+      <div class="controls">
+        <select id="lang">
+          <option value="en">Dialogue: English</option>
+          <option value="zh">Dialogue: Chinese (中文)</option>
+        </select>
+        <select id="pace">
+          <option value="normal">Pace: Normal</option>
+          <option value="slow">Pace: Slow</option>
+          <option value="fast">Pace: Fast</option>
+        </select>
+      </div>
+      <div class="controls">
+        <button id="splitBtn">Split into shots</button>
+        <button id="clearBtn" class="ghost">Clear</button>
+      </div>
+      <div class="hint">Tip: lines with a colon (NAME: ...) are treated as dialogue. Other lines are action shots.</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">2</span> Your shot list</h2>
+      <div class="summary" id="summary" style="display:none">
+        <div><b id="sShots">0</b>shots</div>
+        <div><b id="sTotal">0s</b>total</div>
+        <div><b id="sDia">0</b>dialogue</div>
+        <div><b id="sAct">0</b>action</div>
+      </div>
+      <div id="result"><div class="empty">Your shot list will appear here.</div></div>
+      <div class="actions" id="exportRow" style="display:none">
+        <button id="copyBtn" class="ghost">Copy as text</button>
+        <button id="csvBtn" class="ghost">Download CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pro">
+    <div>
+      <h3>Keeping the same character across 20 episodes?</h3>
+      <p>StorySplitter handles timing. Our full studio handles character consistency, shot continuity, and multi-episode pipelines.</p>
+    </div>
+    <button id="proBtn">See the full studio</button>
+  </div>
+
+  <footer>
+    <div>Built with <a href="#" id="powered">StorySplitter</a> · <span class="share" id="shareBtn">Share this tool</span></div>
+    <div style="margin-top:8px;font-size:11px">Your script never leaves your device. No account, no tracking.</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var paceMul = { slow:1.25, normal:1, fast:0.82 };
+  var rows = [];
+
+  function estimate(text, lang, pace){
+    var chars = (text.replace(/\s/g,'').match(/[\u4e00-\u9fff]/g)||[]).length;
+    var m = paceMul[pace] || 1;
+    if(chars > 0){
+      // Chinese: 0.24s per character + 0.25s breath, scaled by pace
+      return Math.max(0.8, (chars*0.24 + 0.25)*m);
+    }
+    // English: ~2.7 words/sec natural delivery + 0.3s beat
+    var words = (text.match(/[A-Za-z0-9']+/g)||[]).length;
+    return Math.max(0.8, (words/2.7 + 0.3)*m);
+  }
+
+  function fmt(sec){
+    if(sec < 60) return sec.toFixed(1)+'s';
+    var m = Math.floor(sec/60), s = (sec%60).toFixed(1);
+    return m+'m '+s+'s';
+  }
+
+  function split(){
+    var raw = $('script').value.split(/\n/);
+    var lang = $('lang').value, pace = $('pace').value;
+    var out = [], cum = 0;
+    var lines = raw.map(function(x){return x.trim();}).filter(function(x){return x.length>0;});
+    lines.forEach(function(line){
+      var isDia = /^[^:：]{1,24}[:：]\s*.+/.test(line);
+      var body = isDia ? line.replace(/^[^:：]+[:：]\s*/,'') : line;
+      var dur = estimate(body, lang, pace);
+      cum += dur;
+      out.push({ idx: out.length+1, type: isDia?'dialogue':'action', text: line, dur: dur, cum: cum });
+    });
+    rows = out;
+    render();
+  }
+
+  function render(){
+    var box = $('result');
+    if(!rows.length){ box.innerHTML='<div class="empty">No shots yet. Add lines and press Split.</div>'; return; }
+    var h = '<table><thead><tr><th>#</th><th>Type</th><th>Line</th><th>Duration</th><th>Cumulative</th></tr></thead><tbody>';
+    rows.forEach(function(r){
+      h += '<tr><td class="idx">'+r.idx+'</td><td>'+r.type+'</td><td>'+escapeHtml(r.text)+'</td><td class="time">'+fmt(r.dur)+'</td><td class="time">'+fmt(r.cum)+'</td></tr>';
+    });
+    h += '</tbody></table>';
+    box.innerHTML = h;
+    var total = rows.length ? rows[rows.length-1].cum : 0;
+    var dia = rows.filter(function(r){return r.type==='dialogue';}).length;
+    $('sShots').textContent = rows.length;
+    $('sTotal').textContent = fmt(total);
+    $('sDia').textContent = dia;
+    $('sAct').textContent = rows.length - dia;
+    $('summary').style.display='flex';
+    $('exportRow').style.display='flex';
+  }
+
+  function escapeHtml(s){
+    return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});
+  }
+
+  function asText(){
+    return rows.map(function(r){
+      return r.idx+'. ['+r.type+'] '+r.text+'  ('+fmt(r.dur)+' / cum '+fmt(r.cum)+')';
+    }).join('\n');
+  }
+
+  $('splitBtn').addEventListener('click', split);
+  $('clearBtn').addEventListener('click', function(){
+    $('script').value=''; rows=[];
+    $('result').innerHTML='<div class="empty">Your shot list will appear here.</div>';
+    $('summary').style.display='none'; $('exportRow').style.display='none';
+  });
+  $('copyBtn').addEventListener('click', function(){
+    var t = asText();
+    if(navigator.clipboard){ navigator.clipboard.writeText(t); }
+    else { var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
+    $('copyBtn').textContent='Copied!';
+    setTimeout(function(){ $('copyBtn').textContent='Copy as text'; }, 1500);
+  });
+  $('csvBtn').addEventListener('click', function(){
+    var headers = ['#','Type','Line','Duration (s)','Cumulative (s)'];
+    var lines = [headers.join(',')];
+    rows.forEach(function(r){
+      var cell = function(v){ return '"'+String(v).replace(/"/g,'""')+'"'; };
+      lines.push([r.idx, r.type, cell(r.text), r.dur.toFixed(2), r.cum.toFixed(2)].join(','));
+    });
+    var blob = new Blob([lines.join('\n')], {type:'text/csv;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download='shot-list.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+  $('shareBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.share){ navigator.share({title:'StorySplitter', text:'Free storyboard + timing tool', url:url}).catch(function(){}); }
+    else if(navigator.clipboard){ navigator.clipboard.writeText(url); $('shareBtn').textContent='Link copied!'; setTimeout(function(){ $('shareBtn').textContent='Share this tool'; },1500); }
+  });
+  $('proBtn').addEventListener('click', function(){
+    document.getElementById('proBtn').textContent='Coming soon';
+  });
+  $('powered').addEventListener('click', function(e){ e.preventDefault(); });
+
+  // auto-split on input with a short debounce
+  var timer=null;
+  $('script').addEventListener('input', function(){ clearTimeout(timer); timer=setTimeout(split, 300); });
+  $('lang').addEventListener('change', split);
+  $('pace').addEventListener('change', split);
+  split();
+})();
+</script>
+</body>
+</html>
