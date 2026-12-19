@@ -127,6 +127,7 @@
   };
   $('shareBtn').addEventListener('click',function(){
     var url=window.location.href;
+    if(url.indexOf('file:')===0){ url='https://jingjinshop.com'+window.location.pathname.replace(/^.*tools_out2?\//,'/tools/').replace(/^.*storysplitter\//,'/'); }
     function done(){ this.textContent='Link copied!'; var s=this; setTimeout(function(){s.textContent='Share this tool';},1500); }
     if(navigator.share){ navigator.share({title:document.title,text:'Series Bible Builder',url:url}).catch(function(){}); }
     else if(navigator.clipboard && navigator.clipboard.writeText){
@@ -135,7 +136,7 @@
     } else { legacyCopy(url); done(); }
   });
   $('proBtn').addEventListener('click',function(){
-    window.open('/studio.html','_blank');
+    window.open('/studio.html','_blank','noopener,noreferrer');
   });
   
   function build(){
