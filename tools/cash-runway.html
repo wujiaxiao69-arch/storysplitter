@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cash Runway Calculator — SHOTFLOW</title>
+<meta name="description" content="Know how many months your business can keep going. Enter cash on hand and monthly money in and out, then see your runway and break-even point.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cash Runway Calculator — SHOTFLOW">
+<meta property="og:description" content="Know how many months your business can keep going. Enter cash on hand and monthly money in and out, then see your runway and break-even point.">
+<meta property="og:url" content="https://jingjinshop.com/tools/cash-runway.html">
+<meta property="og:site_name" content="SHOTFLOW">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cash Runway Calculator — SHOTFLOW">
+<meta name="twitter:description" content="Know how many months your business can keep going. Enter cash on hand and monthly money in and out, then see your runway and break-even point.">
+
+<style>
+  :root{--bg:#0f1115;--panel:#171a21;--panel2:#1e222b;--line:#2b303c;--ink:#eef1f6;--sub:#9aa4b5;--accent:#f0b429;--accent2:#5b8cff;--ok:#3fb950;--radius:12px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;padding:0 0 60px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  header{padding:22px 0 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .logo{font-size:19px;font-weight:700;letter-spacing:-.5px}
+  .logo span{color:var(--accent)}
+  .badge{font-size:11px;color:var(--ok);border:1px solid var(--ok);border-radius:20px;padding:3px 10px;white-space:nowrap}
+  .nav{font-size:12px;color:var(--sub)}
+  .nav a{color:var(--sub);text-decoration:none;margin-left:12px}
+  .nav a:hover{color:var(--accent)}
+  h1{font-size:29px;line-height:1.25;letter-spacing:-.8px;margin:30px 0 8px}
+  .lead{color:var(--sub);font-size:15px;max-width:680px;margin-bottom:24px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:840px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .card h2{font-size:14px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .card h2 .n{background:var(--accent);color:#111;font-size:11px;font-weight:800;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+  textarea,input,select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-family:inherit;font-size:13px;padding:11px 12px}
+  textarea{min-height:220px;line-height:1.7;resize:vertical}
+  textarea:focus,input:focus,select:focus{outline:none;border-color:var(--accent2)}
+  label{display:block;font-size:12px;color:var(--sub);margin:10px 0 5px}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  button{background:var(--accent);color:#111;border:none;border-radius:8px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer}
+  button.ghost{background:transparent;color:var(--sub);border:1px solid var(--line)}
+  button:hover{opacity:.9}
+  .hint{font-size:11px;color:var(--sub);margin-top:10px}
+  .summary{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px;font-size:12px;color:var(--sub)}
+  .summary b{color:var(--ink);font-size:16px;display:block}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--sub);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+  .out{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px;min-height:220px;font-size:13px;white-space:pre-wrap;word-break:break-word}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .pro{background:linear-gradient(135deg,#1c2740,#243354);border:1px solid #3a4d7a;border-radius:var(--radius);padding:16px 18px;margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .pro h3{font-size:14px;margin-bottom:4px}
+  .pro p{font-size:12px;color:var(--sub)}
+  .pro button{white-space:nowrap}
+  footer{text-align:center;color:var(--sub);font-size:12px;margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+  footer a{color:var(--accent);text-decoration:none}
+  .share{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;font-size:12px;color:var(--sub)}
+  .share:hover{border-color:var(--accent);color:var(--ink)}
+  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:12px;margin:2px 4px 2px 0;background:var(--panel2);border:1px solid var(--line)}
+  .pill.ok{color:var(--ok);border-color:var(--ok)}
+  .pill.warn{color:var(--accent);border-color:var(--accent)}
+  .pill.bad{color:#ff7b72;border-color:#ff7b72}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cash Runway Calculator", "description": "Know how many months your business can keep going. Enter cash on hand and monthly money in and out, then see your runway and break-even point.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "url": "https://jingjinshop.com/tools/cash-runway.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isAccessibleForFree": true}</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="logo">SHOTFLOW <span>Free Tools</span></div>
+      <div class="nav"><a href="/hub.html">All tools</a><a href="/">StorySplitter</a></div>
+    </div>
+    <div class="badge">Runs in your browser</div>
+  </header>
+  <h1>Cash Runway Calculator</h1>
+  <p class="lead">Know how many months your business can keep going. Enter cash on hand and monthly money in and out, then see your runway and break-even point.</p>
+  <div class="grid">
+  <div class="card">
+    <h2><span class="n">1</span>Monthly numbers</h2>
+    <label>Cash on hand (USD)</label><input id="cash" type="number" value="18000" min="0">
+    <label>Monthly income (USD)</label><input id="inc" type="number" value="6200" min="0">
+    <label>Fixed costs (USD)</label><input id="fixed" type="number" value="4800" min="0">
+    <label>Variable costs (USD)</label><input id="variable" type="number" value="1200" min="0">
+    <div class="controls"><button id="genBtn">Calculate runway</button></div>
+  </div>
+  <div class="card">
+    <h2><span class="n">2</span>Runway report</h2>
+    <div class="summary"><div>Runway<b id="runway">—</b></div><div>Net / month<b id="net">—</b></div></div>
+    <div id="out" class="out">Adjust the numbers to see your runway.</div>
+    <div class="actions"><button id="copyBtn" class="ghost">Copy report</button></div>
+  </div>
+</div>
+  <style>.relbox{margin-top:22px}.relbox h2{font-size:14px;color:var(--accent);margin-bottom:10px}.relgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:600px){.relgrid{grid-template-columns:1fr}}</style><div class="relbox"><h2>Related tools</h2><div class="relgrid"><a class="tool" href="/tools/fee-calculator.html"><h3>Payment Fee Calculator</h3><span class="go">Open →</span></a><a class="tool" href="/tools/invoice-chaser.html"><h3>Invoice Follow-up</h3><span class="go">Open →</span></a><a class="tool" href="/tools/rate-calculator.html"><h3>Freelance Rate</h3><span class="go">Open →</span></a></div></div>
+  <div class="pro">
+    <div><h3>Ready for the full workflow?</h3><p>These tools handle one step. The Studio Kit covers the whole pipeline: character consistency, shot continuity, and multi-episode planning.</p></div>
+    <button id="proBtn">See the Studio Kit</button>
+  </div>
+  <footer>
+    <div>Built with <a href="/" id="powered">SHOTFLOW</a> · <span class="share" id="shareBtn">Share this tool</span></div>
+    <div style="margin-top:8px;font-size:11px">Everything runs on your device. No upload, no account, no tracking.</div>
+    <div style="margin-top:8px;font-size:11px"><a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a></div>
+  </footer>
+</div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  function legacyCopy(t){
+    var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  }
+  function copyText(t,btn,orig){
+    function done(){ btn.textContent='Copied!'; setTimeout(function(){btn.textContent=orig;},1500); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(t).then(done).catch(function(){ legacyCopy(t); done(); }); }
+      catch(e){ legacyCopy(t); done(); }
+    } else { legacyCopy(t); done(); }
+  }
+  window.__sfCopy = copyText;
+  window.__sfDownload = function(text,filename){
+    var blob=new Blob([text],{type:'text/plain;charset=utf-8'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+  };
+  $('shareBtn').addEventListener('click',function(){
+    var url=window.location.href;
+    if(url.indexOf('file:')===0){ url='https://jingjinshop.com'+window.location.pathname.replace(/^.*tools_out2?\//,'/tools/').replace(/^.*storysplitter\//,'/'); }
+    function done(){ this.textContent='Link copied!'; var s=this; setTimeout(function(){s.textContent='Share this tool';},1500); }
+    if(navigator.share){ navigator.share({title:document.title,text:'Cash Runway Calculator',url:url}).catch(function(){}); }
+    else if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(url).then(done).catch(function(){legacyCopy(url);done();}); }
+      catch(e){ legacyCopy(url); done(); }
+    } else { legacyCopy(url); done(); }
+  });
+  $('proBtn').addEventListener('click',function(){
+    window.open('/studio.html','_blank','noopener,noreferrer');
+  });
+  
+  function go(){
+    var cash=+$('cash').value||0, inc=+$('inc').value||0, fx=+$('fixed').value||0, va=+$('variable').value||0;
+    var burn=fx+va-inc;
+    var net=-burn;
+    var runway;
+    if(burn<=0){ runway='Profitable'; }
+    else { var m=cash/burn; runway=(m>=120?'10+ years':(m.toFixed(1)+' months')); }
+    $('runway').textContent=runway; $('net').textContent=(net>=0?'+':'-')+'$'+Math.abs(net).toLocaleString();
+    var lines=[];
+    lines.push('Cash on hand:   $'+cash.toLocaleString());
+    lines.push('Monthly income: $'+inc.toLocaleString());
+    lines.push('Fixed costs:    $'+fx.toLocaleString());
+    lines.push('Variable costs: $'+va.toLocaleString());
+    lines.push('--------------------------------');
+    lines.push('Net per month:  '+(net>=0?'+':'-')+'$'+Math.abs(net).toLocaleString());
+    lines.push('Runway:         '+runway);
+    lines.push('');
+    if(burn<=0){ lines.push('Income covers costs. The business is cash-flow positive.'); }
+    else {
+      var gap=burn;
+      lines.push('Break-even: need $'+gap.toLocaleString()+' more income per month, or cut costs by $'+gap.toLocaleString()+'.');
+      var cut=Math.round(fx*0.2), cutRun=(cash/Math.max(1,(burn-cut)));
+      if(cutRun>burn && burn>cut) lines.push('If you cut fixed costs by 20% (-$'+cut.toLocaleString()+'), runway becomes '+cutRun.toFixed(1)+' months.');
+      var up=Math.round(inc*0.2), upBurn=Math.max(0,burn-up);
+      if(upBurn<burn) lines.push('If income rises 20% (+$'+up.toLocaleString()+'), runway becomes '+(upBurn===0?'unlimited':(cash/upBurn).toFixed(1)+' months')+'.');
+    }
+    $('out').textContent=lines.join('\n');
+  }
+  ['cash','inc','fixed','variable'].forEach(function(id){ $(id).addEventListener('input',go); });
+  $('genBtn').addEventListener('click',go);
+  $('copyBtn').addEventListener('click',function(){window.__sfCopy($('out').textContent,this,'Copy report');});
+  go();
+
+})();
+</script>
+</body>
+</html>
