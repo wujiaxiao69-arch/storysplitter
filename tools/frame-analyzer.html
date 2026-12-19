@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frame Decoder — Video Frame Analyzer</title>
+<meta name="description" content="Break a video into frames in your browser. Get a contact sheet, an action timeline, and a motion curve. Nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Frame Decoder — Video Frame Analyzer">
+<meta property="og:description" content="Break a video into frames in your browser. Contact sheet, action timeline, motion curve. Nothing uploaded.">
+<meta property="og:url" content="https://jingjinshop.com/tools/frame-analyzer.html">
+<meta property="og:site_name" content="SHOTFLOW">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Frame Decoder — Video Frame Analyzer">
+<meta name="twitter:description" content="Break a video into frames in your browser. Nothing uploaded.">
+<style>
+  :root{--bg:#0f1115;--panel:#171a21;--panel2:#1e222b;--line:#2b303c;--ink:#eef1f6;--sub:#9aa4b5;--accent:#f0b429;--accent2:#5b8cff;--ok:#3fb950;--radius:12px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;padding:0 0 60px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  header{padding:22px 0 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .logo{font-size:19px;font-weight:700;letter-spacing:-.5px}.logo span{color:var(--accent)}
+  .nav{font-size:12px;color:var(--sub)}.nav a{color:var(--sub);text-decoration:none;margin-left:12px}.nav a:hover{color:var(--accent)}
+  .badge{font-size:11px;color:var(--ok);border:1px solid var(--ok);border-radius:20px;padding:3px 10px}
+  h1{font-size:30px;line-height:1.25;letter-spacing:-.8px;margin:30px 0 8px}
+  .lead{color:var(--sub);font-size:15px;max-width:700px;margin-bottom:24px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+  .card h2{font-size:14px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .card h2 .n{background:var(--accent);color:#111;font-size:11px;font-weight:800;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+  .drop{border:2px dashed var(--line);border-radius:var(--radius);padding:28px;text-align:center;cursor:pointer;transition:border-color .15s}
+  .drop:hover,.drop.over{border-color:var(--accent)}
+  .drop b{display:block;font-size:14px;margin-bottom:4px}
+  .drop span{font-size:12px;color:var(--sub)}
+  input[type=file]{display:none}
+  .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  label{font-size:12px;color:var(--sub)}
+  select,input[type=number]{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 10px;font-size:13px}
+  button{background:var(--accent);color:#111;border:none;border-radius:8px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer}
+  button.ghost{background:transparent;color:var(--sub);border:1px solid var(--line)}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  button:hover:not(:disabled){opacity:.9}
+  .summary{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px;font-size:12px;color:var(--sub)}
+  .summary b{color:var(--ink);font-size:16px;display:block}
+  .sheet{width:100%;overflow-x:auto;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px}
+  .sheet canvas{display:block;max-width:100%}
+  #curve{width:100%;height:120px;display:block;background:var(--panel2);border:1px solid var(--line);border-radius:8px}
+  .legend{font-size:11px;color:var(--sub);margin-top:6px}
+  table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px}
+  th,td{text-align:left;padding:7px;border-bottom:1px solid var(--line)}
+  th{color:var(--sub);font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+  .bar{height:8px;border-radius:4px;background:var(--accent2);min-width:2px}
+  .hint{font-size:11px;color:var(--sub);margin-top:10px}
+  .status{font-size:12px;color:var(--accent);margin-top:10px;min-height:18px}
+  .pro{background:linear-gradient(135deg,#1c2740,#243354);border:1px solid #3a4d7a;border-radius:var(--radius);padding:16px 18px;margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .pro h3{font-size:14px;margin-bottom:4px}.pro p{font-size:12px;color:var(--sub)}
+  footer{text-align:center;color:var(--sub);font-size:12px;margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+  footer a{color:var(--accent);text-decoration:none}
+  .share{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;font-size:12px;color:var(--sub)}
+  @media(max-width:700px){.controls{gap:8px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Frame Decoder", "description": "Break a video into frames in your browser. Get a contact sheet, action timeline, and motion curve. Nothing uploaded.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "url": "https://jingjinshop.com/tools/frame-analyzer.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isAccessibleForFree": true}</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><div class="logo">SHOT<span>FLOW</span> <span style="color:var(--ink)">Labs</span></div>
+      <div class="nav"><a href="/hub.html">All tools</a><a href="/">StorySplitter</a></div></div>
+    <div class="badge">100% on your device</div>
+  </header>
+
+  <h1>Frame Decoder</h1>
+  <p class="lead">Drop a video and see every beat. This tool samples frames locally, builds a contact sheet, an action timeline, and a motion curve so you can study pacing and movement without uploading a thing.</p>
+
+  <div class="card">
+    <h2><span class="n">1</span>Load a video</h2>
+    <div class="drop" id="drop">
+      <b>Drop a video here, or click to browse</b>
+      <span>MP4, WebM, MOV · processed entirely in your browser</span>
+    </div>
+    <input type="file" id="file" accept="video/*">
+    <div class="controls">
+      <label>Sample rate
+        <select id="fps"><option value="2">2 fps</option><option value="5">5 fps</option><option value="10" selected>10 fps</option><option value="15">15 fps</option></select>
+      </label>
+      <label>Thumbnail width
+        <select id="tw"><option value="120">120 px</option><option value="160" selected>160 px</option><option value="200">200 px</option></select>
+      </label>
+      <button id="runBtn" disabled>Decode frames</button>
+      <button id="clearBtn" class="ghost">Clear</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <div class="card" id="resultCard" style="display:none">
+    <h2><span class="n">2</span>Analysis</h2>
+    <div class="summary">
+      <div>Frames<b id="sFrames">0</b></div>
+      <div>Duration<b id="sDur">0s</b></div>
+      <div>Peak motion<b id="sPeak">0</b></div>
+      <div>Quiet frames<b id="sQuiet">0</b></div>
+    </div>
+
+    <h3 style="font-size:13px;margin:8px 0">Contact sheet</h3>
+    <div class="sheet"><canvas id="sheet"></canvas></div>
+
+    <h3 style="font-size:13px;margin:18px 0 6px">Motion curve</h3>
+    <canvas id="curve"></canvas>
+    <div class="legend">Horizontal: scene time · Vertical: frame-to-frame change. Peaks are cuts or fast motion; flat sections are holds.</div>
+
+    <h3 style="font-size:13px;margin:18px 0 6px">Action timeline</h3>
+    <div style="max-height:260px;overflow-y:auto">
+      <table><thead><tr><th>Time</th><th>Motion</th><th>Level</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+
+    <div class="controls" style="margin-top:16px">
+      <button id="sheetBtn" class="ghost">Download contact sheet</button>
+      <button id="csvBtn" class="ghost">Download frame data</button>
+      <button id="copyBtn" class="ghost">Copy action list</button>
+    </div>
+  </div>
+
+  <div class="pro">
+    <div><h3>Turn analysis into a workflow</h3><p>Frame Decoder shows you what happened. SHOTFLOW Studio Kit tells you how to build the next episode: timing rules, shot continuity, and character consistency.</p></div>
+    <button id="proBtn">See the Studio Kit</button>
+  </div>
+
+  <footer>
+    <div>Built with <a href="/hub.html">SHOTFLOW</a> · <span class="share" id="shareBtn">Share this tool</span></div>
+    <div style="margin-top:8px;font-size:11px">Your video never leaves this device. No upload, no account, no tracking.</div>
+    <div style="margin-top:8px;font-size:11px"><a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var video=document.createElement('video');
+  video.muted=true; video.playsInline=true; video.preload='auto';
+  var frames=[]; var sampleCanvas=document.createElement('canvas');
+  var sctx=sampleCanvas.getContext('2d',{willReadFrequently:true});
+
+  function legacyCopy(t){
+    var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta);
+  }
+  function copyText(t,btn,orig){
+    function done(){btn.textContent='Copied!';setTimeout(function(){btn.textContent=orig;},1500);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){try{navigator.clipboard.writeText(t).then(done).catch(function(){legacyCopy(t);done();});}catch(e){legacyCopy(t);done();}}
+    else{legacyCopy(t);done();}
+  }
+  function downloadURL(url,name){
+    var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);
+  }
+
+  var drop=$('drop'),fileInput=$('file');
+  drop.addEventListener('click',function(){fileInput.click();});
+  drop.addEventListener('dragover',function(e){e.preventDefault();drop.classList.add('over');});
+  drop.addEventListener('dragleave',function(){drop.classList.remove('over');});
+  drop.addEventListener('drop',function(e){
+    e.preventDefault();drop.classList.remove('over');
+    if(e.dataTransfer.files&&e.dataTransfer.files[0])loadFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change',function(){if(fileInput.files&&fileInput.files[0])loadFile(fileInput.files[0]);});
+
+  function loadFile(f){
+    if(!f.type||f.type.indexOf('video')<0){$('status').textContent='That file does not look like a video.';return;}
+    $('status').textContent='Loading '+f.name+' ...';
+    frames=[];
+    var url=URL.createObjectURL(f);
+    video.src=url;
+    video.onloadeddata=function(){
+      $('runBtn').disabled=false;
+      $('status').textContent='Ready · '+video.duration.toFixed(2)+'s · click Decode frames';
+    };
+    video.onerror=function(){$('status').textContent='Could not read this video. Try MP4 or WebM.';$('runBtn').disabled=true;};
+  }
+
+  function seek(t){
+    return new Promise(function(resolve){
+      var done=function(){video.removeEventListener('seeked',done);resolve();};
+      video.addEventListener('seeked',done);
+      try{video.currentTime=Math.min(t,Math.max(0,video.duration-0.01));}
+      catch(e){done();}
+    });
+  }
+
+  $('runBtn').addEventListener('click',function(){
+    if(!video.videoWidth){return;}
+    var fps=parseInt($('fps').value,10);
+    var tw=parseInt($('tw').value,10);
+    var th=Math.round(tw*video.videoHeight/video.videoWidth);
+    var dur=video.duration;
+    var count=Math.max(1,Math.min(300,Math.floor(dur*fps)));
+    sampleCanvas.width=tw; sampleCanvas.height=th;
+    frames=[];
+    $('runBtn').disabled=true;
+    $('status').textContent='Decoding 0 / '+count+' frames ...';
+
+    var prev=null, i=0;
+    function next(){
+      if(i>=count){renderResults(tw,th,dur);$('runBtn').disabled=false;return;}
+      var t=i/fps;
+      seek(t).then(function(){
+        sctx.drawImage(video,0,0,tw,th);
+        var img=sctx.getImageData(0,0,tw,th);
+        var data=img.data;
+        var small=[],sum=0;
+        for(var p=0;p<data.length;p+=16){var v=(data[p]+data[p+1]+data[p+2])/3;small.push(v);sum+=v;}
+        var avg=small.length?sum/small.length:0;
+        var diff=0;
+        if(prev){
+          var n=Math.min(prev.length,small.length);
+          for(var j=0;j<n;j++)diff+=Math.abs(small[j]-prev[j]);
+          diff=diff/n;
+        }
+        frames.push({t:t,avg:avg,diff:diff,thumb:sctx.getImageData(0,0,tw,th)});
+        prev=small; i++;
+        if(i%10===0||i===count)$('status').textContent='Decoding '+i+' / '+count+' frames ...';
+        setTimeout(next,0);
+      });
+    }
+    next();
+  });
+
+  function renderResults(tw,th,dur){
+    $('sFrames').textContent=frames.length;
+    $('sDur').textContent=dur.toFixed(2)+'s';
+    var diffs=frames.map(function(f){return f.diff;});
+    var peak=Math.max.apply(null,diffs.slice(1).concat([0]));
+    $('sPeak').textContent=peak.toFixed(1);
+    var quiet=diffs.filter(function(d){return d<2&&d>0;}).length;
+    $('sQuiet').textContent=quiet;
+
+    // contact sheet
+    var cols=Math.max(1,Math.floor(920/tw));
+    var rowsN=Math.ceil(frames.length/cols);
+    var sheet=$('sheet');
+    sheet.width=cols*tw; sheet.height=rowsN*th;
+    var sc=sheet.getContext('2d');
+    sc.fillStyle='#0f1115';sc.fillRect(0,0,sheet.width,sheet.height);
+    frames.forEach(function(f,i){
+      var x=(i%cols)*tw,y=Math.floor(i/cols)*th;
+      sc.putImageData(f.thumb,x,y);
+      sc.fillStyle='rgba(0,0,0,0.65)';sc.fillRect(x,y,54,16);
+      sc.fillStyle='#fff';sc.font='10px sans-serif';sc.fillText(f.t.toFixed(1)+'s',x+4,y+12);
+    });
+
+    // motion curve
+    var cv=$('curve'),rect=cv.getBoundingClientRect();
+    var W=Math.max(600,Math.floor(rect.width)||900),H=120;
+    cv.width=W;cv.height=H;
+    var cc=cv.getContext('2d');
+    cc.fillStyle='#1e222b';cc.fillRect(0,0,W,H);
+    cc.strokeStyle='#2b303c';cc.lineWidth=1;
+    for(var g=1;g<4;g++){cc.beginPath();cc.moveTo(0,H*g/4);cc.lineTo(W,H*g/4);cc.stroke();}
+    var mx=Math.max.apply(null,diffs.concat([1]));
+    if(frames.length>1){
+      cc.beginPath();cc.strokeStyle='#5b8cff';cc.lineWidth=2;
+      frames.forEach(function(f,i){
+        var x=i/(frames.length-1)*W, y=H-(f.diff/mx)*(H-10)-5;
+        if(i===0)cc.moveTo(x,y);else cc.lineTo(x,y);
+      });
+      cc.stroke();
+      cc.lineTo(W,H);cc.lineTo(0,H);cc.closePath();
+      cc.fillStyle='rgba(91,140,255,0.12)';cc.fill();
+    }
+
+    // timeline rows
+    var tbody=$('rows');
+    while(tbody.firstChild)tbody.removeChild(tbody.firstChild);
+    frames.forEach(function(f,i){
+      var tr=document.createElement('tr');
+      var level=f.diff>mx*0.6?'high':(f.diff>mx*0.25?'medium':'low');
+      var td1=document.createElement('td');td1.textContent=f.t.toFixed(2)+'s';
+      var td2=document.createElement('td');
+      var bar=document.createElement('div');bar.className='bar';bar.style.width=Math.max(2,Math.round(f.diff/mx*120))+'px';
+      td2.appendChild(bar);
+      var td3=document.createElement('td');td3.textContent=level+' · '+f.diff.toFixed(1);
+      tr.appendChild(td1);tr.appendChild(td2);tr.appendChild(td3);
+      tbody.appendChild(tr);
+    });
+
+    $('resultCard').style.display='block';
+    $('status').textContent='Done · '+frames.length+' frames analyzed';
+    $('resultCard').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  $('clearBtn').addEventListener('click',function(){
+    video.removeAttribute('src');video.load();frames=[];fileInput.value='';
+    $('runBtn').disabled=true;$('status').textContent='';$('resultCard').style.display='none';
+  });
+  $('sheetBtn').addEventListener('click',function(){
+    if(!frames.length)return;
+    downloadURL($('sheet').toDataURL('image/png'),'contact-sheet.png');
+  });
+  $('csvBtn').addEventListener('click',function(){
+    if(!frames.length)return;
+    var csv='Time(s),AvgBrightness,Motion\n'+frames.map(function(f){return f.t.toFixed(3)+','+f.avg.toFixed(1)+','+f.diff.toFixed(2);}).join('\n');
+    var blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+    downloadURL(URL.createObjectURL(blob),'frame-data.csv');
+    setTimeout(function(){URL.revokeObjectURL(blob);},1000);
+  });
+  $('copyBtn').addEventListener('click',function(){
+    if(!frames.length)return;
+    var lines=frames.map(function(f,i){return (i+1)+'. '+f.t.toFixed(2)+'s — motion '+f.diff.toFixed(1);});
+    copyText(lines.join('\n'),this,'Copy action list');
+  });
+  $('proBtn').addEventListener('click',function(){window.open('/studio.html','_blank','noopener,noreferrer');});
+  $('shareBtn').addEventListener('click',function(){
+    var url=window.location.href;
+    if(url.indexOf('file:')===0)url='https://jingjinshop.com'+window.location.pathname.replace(/^.*tools_out4?\//,'/tools/').replace(/^.*storysplitter\//,'/');
+    function done(){this.textContent='Link copied!';var s=this;setTimeout(function(){s.textContent='Share this tool';},1500);}
+    if(navigator.share){navigator.share({title:document.title,text:'Frame Decoder',url:url}).catch(function(){});}
+    else if(navigator.clipboard&&navigator.clipboard.writeText){try{navigator.clipboard.writeText(url).then(done).catch(function(){legacyCopy(url);done();});}catch(e){legacyCopy(url);done();}}
+    else{legacyCopy(url);done();}
+  });
+})();
+</script>
+</body>
+</html>
