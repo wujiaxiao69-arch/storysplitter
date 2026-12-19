@@ -66,6 +66,11 @@ The full method lives in **SHOTFLOW Studio Kit**, a paid workflow that connects 
 | [Shot Density Checker](tools/density-check.html) | Spot shots that look busy but carry no action |
 | [Next Episode Hook Builder](tools/next-episode-hook.html) | Visual, line, and sound hooks for the next episode |
 
+### Labs
+| Tool | What it does |
+|---|---|
+| [Frame Decoder](tools/frame-analyzer.html) | Contact sheet, action timeline, and motion curve from any video, fully in-browser |
+
 ## How it works
 
 Each tool is a single HTML file with inline CSS and JavaScript. There is no build step, no framework, and no server. Open any `tools/*.html` file directly in a browser and it works offline.
