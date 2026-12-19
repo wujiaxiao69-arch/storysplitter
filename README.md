@@ -71,6 +71,11 @@ The full method lives in **SHOTFLOW Studio Kit**, a paid workflow that connects 
 |---|---|
 | [Frame Decoder](tools/frame-analyzer.html) | Contact sheet, action timeline, and motion curve from any video, fully in-browser |
 
+### Know your audience
+| Tool | What it does |
+|---|---|
+| [Comment Miner](tools/comment-miner.html) | Ranked demand signals and content ideas from your own comment section |
+
 ## How it works
 
 Each tool is a single HTML file with inline CSS and JavaScript. There is no build step, no framework, and no server. Open any `tools/*.html` file directly in a browser and it works offline.
