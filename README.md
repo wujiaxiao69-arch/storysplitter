@@ -52,6 +52,20 @@ The full method lives in **SHOTFLOW Studio Kit**, a paid workflow that connects 
 | [Short Drama Budget Estimator](tools/budget-estimator.html) | Generation, references, voice, and cleanup costs |
 | [Episode Asset Checklist](tools/asset-checklist.html) | Exactly which assets an episode needs |
 
+### Advanced planning
+| Tool | What it does |
+|---|---|
+| [Scene Pacing Analyzer](tools/pacing-analyzer.html) | Find slow stretches and shots that hold too long |
+| [Dialogue Splitter](tools/dialogue-splitter.html) | Break a long speech into natural beats |
+| [Voice Cast Planner](tools/voice-cast.html) | Lines and read time per character |
+| [Scene Transition Planner](tools/transition-planner.html) | Match on action, sound, or a held object |
+| [Series Title Generator](tools/title-generator.html) | Series names from genre, lead, and hook |
+| [Line Balance Checker](tools/line-balance.html) | See who talks too much |
+| [Continuity Score](tools/continuity-score.html) | Rate setup readiness before rendering |
+| [Retention Hook Builder](tools/retention-builder.html) | Open loop, mid payoff, next-episode reason |
+| [Shot Density Checker](tools/density-check.html) | Spot shots that look busy but carry no action |
+| [Next Episode Hook Builder](tools/next-episode-hook.html) | Visual, line, and sound hooks for the next episode |
+
 ## How it works
 
 Each tool is a single HTML file with inline CSS and JavaScript. There is no build step, no framework, and no server. Open any `tools/*.html` file directly in a browser and it works offline.
