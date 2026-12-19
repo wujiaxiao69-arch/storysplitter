@@ -76,6 +76,20 @@ The full method lives in **SHOTFLOW Studio Kit**, a paid workflow that connects 
 |---|---|
 | [Comment Miner](tools/comment-miner.html) | Ranked demand signals and content ideas from your own comment section |
 
+### For your business
+| Tool | What it does |
+|---|---|
+| [Invoice Follow-up Planner](tools/invoice-chaser.html) | Plan payment reminders with due-date status for each unpaid invoice. |
+| [Cash Runway Calculator](tools/cash-runway.html) | See how many months your business can keep going on current cash flow. |
+| [Payment Fee Calculator](tools/fee-calculator.html) | Work out what a card payment nets you and how much to add if the buyer covers the fee. |
+| [Brand Deal Rate Card](tools/deal-tracker.html) | Price a sponsored post from views, production, usage rights, and exclusivity. |
+| [Freelance Rate Calculator](tools/rate-calculator.html) | Find the hourly rate that covers your target income after unpaid time and a buffer. |
+| [Attribution Link Builder](tools/utm-builder.html) | Build tracked links in a batch so you know which channel brought someone in. |
+| [Thumbnail Safe Zone Preview](tools/thumbnail-crop.html) | Check a thumbnail and title in feed and vertical player safe areas. |
+| [Lead Follow-up Tracker](tools/follow-up-tracker.html) | Keep leads from slipping through a spreadsheet with a simple next-contact list. |
+| [Competitor Change Log](tools/competitor-log.html) | See only what changed between two notes on a competitor. |
+| [Ad Click Auditor](tools/click-audit.html) | Flag repeated IPs, tiny dwell times, and odd hours in a click log. |
+
 ## How it works
 
 Each tool is a single HTML file with inline CSS and JavaScript. There is no build step, no framework, and no server. Open any `tools/*.html` file directly in a browser and it works offline.
